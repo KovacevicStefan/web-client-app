@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { HttpService } from '../services/http.service';
 
 @Component({
   selector: 'app-home-page',
@@ -8,5 +9,16 @@ import { Component } from '@angular/core';
   styleUrl: './home-page.component.scss'
 })
 export class HomePageComponent {
+
+  service: HttpService;
+  data: any;
+
+  constructor(service: HttpService) {
+    this.service = service;
+  }
+
+  onInit(): void {
+    this.data = this.service.getMessage();
+  }
 
 }
