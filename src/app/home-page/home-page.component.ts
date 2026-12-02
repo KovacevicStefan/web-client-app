@@ -18,7 +18,9 @@ export class HomePageComponent {
   }
 
   onInit(): void {
-    this.data = this.service.getMessage();
+    this.data = this.service.getMessage().subscribe((response: any) => {
+      this.data = response;
+    });
   }
 
 }
