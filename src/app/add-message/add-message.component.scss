@@ -1,0 +1,237 @@
+.form-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: linear-gradient(145deg, #f06dda 0%, #f8c5e9 45%, #ffffff 100%);
+    padding: 70px 0;
+}
+
+/* Main container */
+.container {
+    width: 80%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.content {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.box {
+    width: 100%;
+    color: #ffffff;
+}
+
+/* Message wrapper */
+.message {
+    padding: 20px;
+    margin: 10px;
+    border-radius: 14px;
+    background-color: rgba(236, 54, 100, 0.08);
+}
+
+/* Card */
+.card {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 10px 35px rgba(100, 30, 70, 0.15);
+    transition: box-shadow 0.25s ease;
+}
+
+.card-header {
+    background: linear-gradient(110deg, #ec3664, #e85db0);
+    color: #ffffff;
+    border: none;
+    padding: 24px 28px;
+}
+
+.card-header h4 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.card-body {
+    padding: 30px;
+    color: #333333;
+}
+
+/* Form */
+.form-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #444444;
+    margin-bottom: 9px;
+}
+
+.form-control {
+    width: 93%;
+    border: 1px solid #e8d5e0;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    color: #333333;
+    background-color: #fffafd;
+    transition: all 0.2s ease;
+}
+
+.form-control::placeholder {
+    color: #b5a5ae;
+}
+
+.form-control:hover {
+    border-color: #e8a2c7;
+}
+
+.form-control:focus {
+    border-color: #ec5595;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(236, 54, 100, 0.12);
+    outline: none;
+}
+
+textarea.form-control {
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* Validation */
+.text-danger {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 6px;
+}
+
+/* Button */
+.btn-primary {
+    background: linear-gradient(110deg, #ec3664, #e85db0);
+    border: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: #ffffff;
+    transition: all 0.2s ease;
+    margin-top: 15px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(110deg, #d92554, #d94b9e);
+    box-shadow: 0 5px 15px rgba(236, 54, 100, 0.25);
+    transform: translateY(-2px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 0.9rem;
+    text-shadow: none;
+}
+
+.alert-success {
+    background-color: #e7f7ed;
+    color: #237544;
+}
+
+.alert-danger {
+    background-color: #fde8eb;
+    color: #b02a37;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .container {
+        width: 90%;
+    }
+
+    .card-body {
+        padding: 25px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .form-page {
+        padding: 25px 0;
+        min-height: 100vh;
+        align-items: flex-start;
+    }
+
+    .container {
+        width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .message {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+    }
+
+    .card {
+        border-radius: 14px;
+        box-shadow: 0 5px 20px rgba(100, 30, 70, 0.12);
+    }
+
+    .card-header {
+        padding: 20px;
+    }
+
+    .card-header h4 {
+        font-size: 1.2rem;
+    }
+
+    .card-body {
+        padding: 22px 18px;
+    }
+
+    .form-label {
+        font-size: 0.9rem;
+        margin-bottom: 7px;
+    }
+
+    .form-control {
+        padding: 13px;
+        font-size: 16px;
+        border-radius: 9px;
+    }
+
+    textarea.form-control {
+        min-height: 120px;
+    }
+
+    .btn-primary {
+        margin-top: 10px;
+        padding: 14px;
+        font-size: 1rem;
+        border-radius: 9px;
+    }
+
+    .alert {
+        font-size: 0.85rem;
+    }
+}

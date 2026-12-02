@@ -1,0 +1,75 @@
+<div class="form-page">
+    <div class="container mt-5">
+  <div class="row justify-description-center">
+    <div class="col-md-6">
+
+      <div class="card shadow">
+        <div class="card-header">
+          <h4>Napravi novu porukicu</h4>
+        </div>
+
+        <div class="card-body">
+
+          <form [formGroup]="messageForm" (ngSubmit)="addMessage()">
+
+            <div class="mb-3">
+              <label class="form-label">Naslov</label>
+
+              <input
+
+                type="text"
+                class="form-control"
+                formControlName="heading"
+                placeholder="Enter heading">
+
+              <div class="text-danger"
+                   *ngIf="messageForm.get('heading')?.touched &&
+                          messageForm.get('heading')?.invalid">
+                Naslov mora da postoji.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" style="margin-top: 15px;">Tekst poruke</label>
+
+              <textarea
+                style="width: 360px;!important"
+                class="form-control"
+                rows="5"
+                formControlName="description"
+                placeholder="Enter message description">
+              </textarea>
+
+              <div class="text-danger"
+                   *ngIf="messageForm.get('description')?.touched &&
+                          messageForm.get('description')?.invalid">
+                Tekst poruke mora da postoji.
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary w-100"
+              [disabled]="loading">
+
+              {{ loading ? 'Sending...' : 'Add Message' }}
+
+            </button>
+
+          </form>
+
+          <div class="alert alert-success mt-3" *ngIf="successMessage">
+            {{ successMessage }}
+          </div>
+
+          <div class="alert alert-danger mt-3" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
