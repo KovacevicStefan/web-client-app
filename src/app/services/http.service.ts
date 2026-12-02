@@ -7,7 +7,7 @@ import { catchError, Observable, of } from 'rxjs';
 })
 export class HttpService {
 
-  private readonly API_URL = 'http://localhost:8081/api';
+  private readonly API_URL = 'http://77.42.42.186:8081/api';
 
   constructor(private http: HttpClient) { }
 

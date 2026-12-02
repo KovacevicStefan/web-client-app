@@ -10,15 +10,19 @@ import { HttpService } from '../services/http.service';
 })
 export class HomePageComponent {
 
-  service: HttpService;
   data: any;
+  service: HttpService;
 
   constructor(service: HttpService) {
     this.service = service;
   }
 
-  onInit(): void {
-    this.data = this.service.getMessage().subscribe((response: any) => {
+  ngOnInit(): void {
+    this.loadData();
+  }
+
+  public loadData(): void {
+    this.service.getMessage().subscribe((response: any) => {
       this.data = response;
     });
   }
