@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
-import { HttpService } from '../services/http.service';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpService, Message } from '../services/http.service';
 
 @Component({
   selector: 'app-old-messages',
@@ -9,28 +9,29 @@ import { CommonModule } from '@angular/common';
   templateUrl: './old-messages.component.html',
   styleUrl: './old-messages.component.scss'
 })
-export class OldMessagesComponent {
-  
-  service: HttpService;
-  data: any[] | [{heading: string, description: string}] = [{heading: 'Old Message 1', description: 'This is the first old message.'}, {heading: 'Old Message 2', description: 'This is the second old message.'}];
+export class OldMessagesComponent implements OnInit {
+  data: Message[] = [];
+  loading = true;
+  errorMessage = '';
 
-  constructor(service: HttpService) {
-    this.service = service;
-  }
+  constructor(private service: HttpService) { }
 
   ngOnInit(): void {
     this.getAllMessages();
-    console.log('OldMessagesComponent initialized. Data:', this.data);
   }
 
   public getAllMessages(): void {
-    this.service.getAllMessages().subscribe(
-      (response: any[]) => {
+    this.loading = true;
+    this.errorMessage = '';
+    this.service.getAllMessages().subscribe({
+      next: (response) => {
         this.data = response;
+        this.loading = false;
       },
-      (error: any) => {
-        console.error('Error while fetching messages:', error);
+      error: () => {
+        this.errorMessage = 'Poruke trenutno ne mogu da se učitaju. Pokušaj ponovo.';
+        this.loading = false;
       }
-    );
+    });
   }
 }

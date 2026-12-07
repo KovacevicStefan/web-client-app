@@ -1,13 +1,34 @@
-<div class="home-page">
-    <div class="container centered">
-        <div class="content">
-            <div class="left-box center t-center col">
-                <div class="lb-content">
-                    <h1 class="mb-2">{{data?.heading}}</h1>
-                    <p>{{data?.description}}</p>
-                </div>
-            </div>
-            <div class="right-box"></div>
-        </div>
+<section class="home-page">
+  <div class="home-layout">
+    <div class="hero-copy">
+      <p class="eyebrow">Malo mesto za naše uspomene</p>
+      <h1>Reči koje <span>čuvamo.</span></h1>
+      <p class="hero-description">
+        Poruke i slike koje želimo da sačuvamo, sve na jednom mestu.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" routerLink="/create-message">Napiši poruku</a>
+        <a class="button button-secondary" routerLink="/images">Pogledaj slike</a>
+      </div>
     </div>
-</div>
+
+    <article class="latest-card" aria-live="polite">
+      <div class="latest-card-top">
+        <span class="latest-icon" aria-hidden="true">♡</span>
+        <span class="eyebrow">Poslednja poruka</span>
+      </div>
+
+      <p *ngIf="loading" class="message-state" role="status">Učitavamo poruku...</p>
+      <div *ngIf="!loading && data as message" class="latest-message">
+        <h2>{{ message.heading }}</h2>
+        <p>{{ message.description }}</p>
+      </div>
+      <div *ngIf="!loading && !data" class="message-state">
+        <p>{{ errorMessage || 'Još nema sačuvanih poruka.' }}</p>
+        <a routerLink="/create-message">Dodaj prvu poruku</a>
+      </div>
+
+      <a class="all-messages-link" routerLink="/old-messages">Sve poruke <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+</section>

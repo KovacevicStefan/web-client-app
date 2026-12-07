@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 
 import { AddMessageComponent } from './add-message.component';
+import { HttpService } from '../services/http.service';
 
 describe('AddMessageComponent', () => {
   let component: AddMessageComponent;
@@ -8,7 +10,11 @@ describe('AddMessageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AddMessageComponent]
+      imports: [AddMessageComponent],
+      providers: [{
+        provide: HttpService,
+        useValue: { addMessage: jasmine.createSpy().and.returnValue(of({})) }
+      }]
     })
     .compileComponents();
 

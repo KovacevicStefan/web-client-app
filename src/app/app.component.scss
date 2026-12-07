@@ -1,11 +1,11 @@
-.main {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    flex-direction: column;
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
 }
 
-h1 {
-    font-size: 5rem;
+.page-content {
+  flex: 1 0 auto;
+  width: 100%;
 }

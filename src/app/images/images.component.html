@@ -1,1 +1,102 @@
-<p>images works!</p>
+<section class="images-page">
+  <div class="images-layout">
+    <header class="page-heading">
+      <p class="eyebrow">Naša galerija</p>
+      <h1>Slike za pamćenje</h1>
+      <p>Uspomene koje možemo da pogledamo kad god poželimo.</p>
+    </header>
+
+    <div *ngIf="loading" class="state-card" role="status">Učitavamo slike...</div>
+    <div *ngIf="!loading && loadError" class="state-card state-error" role="alert">
+      <p>{{ loadError }}</p>
+      <button type="button" class="text-button" (click)="loadImages()">Pokušaj ponovo</button>
+    </div>
+    <div *ngIf="!loading && !loadError && images.length === 0" class="state-card empty-state">
+      <span class="empty-icon" aria-hidden="true">♡</span>
+      <h2>Galerija je još prazna</h2>
+      <p>Dodaj prvu sliku pomoću javno dostupne web adrese.</p>
+    </div>
+
+    <section
+      *ngIf="!loading && !loadError && currentImage as image"
+      class="carousel"
+      aria-label="Galerija slika">
+      <div
+        class="image-stage"
+        (touchstart)="onTouchStart($event.changedTouches.item(0))"
+        (touchend)="onTouchEnd($event.changedTouches.item(0))">
+        <img
+          *ngIf="!imageLoadError"
+          [src]="image.url"
+          [alt]="'Slika ' + (currentIndex + 1) + ' iz galerije'"
+          (error)="imageLoadError = true">
+        <div *ngIf="imageLoadError" class="image-error" role="status">
+          <span aria-hidden="true">♡</span>
+          <p>Ova slika nije dostupna.</p>
+        </div>
+
+        <button
+          *ngIf="images.length > 1"
+          class="carousel-arrow arrow-previous"
+          type="button"
+          aria-label="Prethodna slika"
+          (click)="moveSlide(-1)">‹</button>
+        <button
+          *ngIf="images.length > 1"
+          class="carousel-arrow arrow-next"
+          type="button"
+          aria-label="Sledeća slika"
+          (click)="moveSlide(1)">›</button>
+        <span class="slide-count">{{ currentIndex + 1 }} / {{ images.length }}</span>
+      </div>
+
+      <div class="carousel-footer">
+        <p>Uspomena {{ currentIndex + 1 }} od {{ images.length }}</p>
+        <div *ngIf="images.length > 1" class="slide-indicators" aria-label="Izaberi sliku">
+          <button
+            *ngFor="let slide of images; let index = index"
+            type="button"
+            [class.indicator-active]="index === currentIndex"
+            [attr.aria-label]="'Prikaži sliku ' + (index + 1)"
+            [attr.aria-current]="index === currentIndex ? 'true' : null"
+            (click)="selectSlide(index)"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="add-image-card">
+      <div class="add-image-heading">
+        <span class="add-icon" aria-hidden="true">+</span>
+        <div>
+          <h2>Dodaj sliku</h2>
+          <p>Unesi direktan URL slike koja je javno dostupna.</p>
+        </div>
+      </div>
+
+      <form [formGroup]="imageForm" (ngSubmit)="addImage()" novalidate>
+        <label for="image-url">Adresa slike</label>
+        <div class="url-input-row">
+          <input
+            id="image-url"
+            type="url"
+            formControlName="url"
+            placeholder="https://primer.com/slika.jpg"
+            autocomplete="url"
+            [attr.aria-invalid]="imageForm.controls.url.touched && imageForm.controls.url.invalid">
+          <button class="add-button" type="submit" [disabled]="saving">
+            {{ saving ? 'Čuvanje...' : 'Sačuvaj sliku' }}
+          </button>
+        </div>
+        <p class="field-error" *ngIf="imageForm.controls.url.touched && imageForm.controls.url.hasError('required')">
+          Unesi adresu slike.
+        </p>
+        <p class="field-error" *ngIf="imageForm.controls.url.touched && imageForm.controls.url.hasError('pattern')">
+          Adresa mora počinjati sa http:// ili https://.
+        </p>
+      </form>
+
+      <p *ngIf="successMessage" class="feedback feedback-success" role="status">{{ successMessage }}</p>
+      <p *ngIf="formError" class="feedback feedback-error" role="alert">{{ formError }}</p>
+    </section>
+  </div>
+</section>

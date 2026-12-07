@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 
 import { OldMessagesComponent } from './old-messages.component';
+import { HttpService } from '../services/http.service';
 
 describe('OldMessagesComponent', () => {
   let component: OldMessagesComponent;
@@ -8,7 +10,11 @@ describe('OldMessagesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OldMessagesComponent]
+      imports: [OldMessagesComponent],
+      providers: [{
+        provide: HttpService,
+        useValue: { getAllMessages: () => of([]) }
+      }]
     })
     .compileComponents();
 

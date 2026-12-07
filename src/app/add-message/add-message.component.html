@@ -1,75 +1,59 @@
-<div class="form-page">
-    <div class="container mt-5">
-  <div class="row justify-description-center">
-    <div class="col-md-6">
+<section class="form-page">
+  <div class="form-layout">
+    <div class="form-intro">
+      <p class="eyebrow">Sačuvaj trenutak</p>
+      <h1>Jedna poruka.<br><span>Mnogo značenja.</span></h1>
+      <p>Napiši nešto što želiš da ostane zabeleženo. Poruka će biti sačuvana u našoj kolekciji.</p>
+    </div>
 
-      <div class="card shadow">
-        <div class="card-header">
-          <h4>Napravi novu porukicu</h4>
-        </div>
-
-        <div class="card-body">
-
-          <form [formGroup]="messageForm" (ngSubmit)="addMessage()">
-
-            <div class="mb-3">
-              <label class="form-label">Naslov</label>
-
-              <input
-
-                type="text"
-                class="form-control"
-                formControlName="heading"
-                placeholder="Enter heading">
-
-              <div class="text-danger"
-                   *ngIf="messageForm.get('heading')?.touched &&
-                          messageForm.get('heading')?.invalid">
-                Naslov mora da postoji.
-              </div>
-            </div>
-
-            <div class="mb-3">
-              <label class="form-label" style="margin-top: 15px;">Tekst poruke</label>
-
-              <textarea
-                style="width: 360px;!important"
-                class="form-control"
-                rows="5"
-                formControlName="description"
-                placeholder="Enter message description">
-              </textarea>
-
-              <div class="text-danger"
-                   *ngIf="messageForm.get('description')?.touched &&
-                          messageForm.get('description')?.invalid">
-                Tekst poruke mora da postoji.
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              class="btn btn-primary w-100"
-              [disabled]="loading">
-
-              {{ loading ? 'Sending...' : 'Add Message' }}
-
-            </button>
-
-          </form>
-
-          <div class="alert alert-success mt-3" *ngIf="successMessage">
-            {{ successMessage }}
-          </div>
-
-          <div class="alert alert-danger mt-3" *ngIf="errorMessage">
-            {{ errorMessage }}
-          </div>
-
+    <div class="form-card">
+      <div class="card-heading">
+        <span class="card-icon" aria-hidden="true">♡</span>
+        <div>
+          <h2>Nova poruka</h2>
+          <p>Popuni oba polja i sačuvaj svoju poruku.</p>
         </div>
       </div>
 
+      <form [formGroup]="messageForm" (ngSubmit)="addMessage()" novalidate>
+        <div class="form-field">
+          <label for="heading">Naslov</label>
+          <input
+            id="heading"
+            type="text"
+            formControlName="heading"
+            placeholder="Na primer: Naš prvi izlet"
+            autocomplete="off"
+            [attr.aria-invalid]="messageForm.get('heading')?.touched && messageForm.get('heading')?.invalid">
+          <p class="field-error" *ngIf="messageForm.get('heading')?.touched && messageForm.get('heading')?.invalid">
+            Unesi naslov poruke.
+          </p>
+        </div>
+
+        <div class="form-field">
+          <label for="description">Tekst poruke</label>
+          <textarea
+            id="description"
+            formControlName="description"
+            rows="6"
+            placeholder="Zapiši ono što želiš da sačuvaš..."
+            [attr.aria-invalid]="messageForm.get('description')?.touched && messageForm.get('description')?.invalid"></textarea>
+          <p class="field-error" *ngIf="messageForm.get('description')?.touched && messageForm.get('description')?.hasError('required')">
+            Unesi tekst poruke.
+          </p>
+          <p class="field-error" *ngIf="messageForm.get('description')?.touched && messageForm.get('description')?.hasError('minlength')">
+            Poruka treba da ima bar 3 karaktera.
+          </p>
+        </div>
+
+        <button class="submit-button" type="submit" [disabled]="loading">
+          {{ loading ? 'Čuvanje...' : 'Sačuvaj poruku' }}
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="feedback feedback-success" *ngIf="successMessage" role="status">{{ successMessage }}</p>
+      <p class="feedback feedback-error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
     </div>
   </div>
-</div>
-</div>
+</section>
