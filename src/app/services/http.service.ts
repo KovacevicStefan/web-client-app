@@ -20,8 +20,8 @@ export class HttpService {
       );
     }
 
-    public getMessage(id: string): Observable<any> {
-      return this.http.get<any>(`${this.API_URL_MESSAGES}/${id}`).pipe(
+    public getLastMessage(): Observable<any> {
+      return this.http.get<any>(`${this.API_URL_MESSAGES}/last`).pipe(
         catchError((error: HttpErrorResponse) => {
           console.error(`Error while fetching message: ${error.message}`);
           return of(null);

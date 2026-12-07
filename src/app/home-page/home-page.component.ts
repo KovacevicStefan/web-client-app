@@ -22,7 +22,7 @@ export class HomePageComponent {
   }
 
   public loadData(): void {
-    this.service.getMessage().subscribe((response: any) => {
+    this.service.getLastMessage().subscribe((response: any) => {
       this.data = response;
     });
   }
