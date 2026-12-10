@@ -20,7 +20,7 @@ export interface ImageRecord {
 })
 export class HttpService {
 
-  private readonly API_URL = 'http://77.42.42.186:8081/api';
+  private readonly API_URL = '/api';
 
   constructor(private http: HttpClient) { }
 
