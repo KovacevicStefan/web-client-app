@@ -40,7 +40,9 @@ export class HttpService {
     return this.http.get<ImageRecord[]>(`${this.API_URL}/images`);
   }
 
-  public addImage(image: Pick<ImageRecord, 'url'>): Observable<ImageRecord> {
-    return this.http.post<ImageRecord>(`${this.API_URL}/images`, image);
+  public addImage(file: File): Observable<ImageRecord> {
+    const formData = new FormData();
+    formData.append('file', file, file.name);
+    return this.http.post<ImageRecord>(`${this.API_URL}/images`, formData);
   }
 }

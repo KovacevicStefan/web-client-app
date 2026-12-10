@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpService, ImageRecord } from '../services/http.service';
 
 type TouchPosition = Pick<Touch, 'clientX' | 'clientY'>;
@@ -8,7 +7,7 @@ type TouchPosition = Pick<Touch, 'clientX' | 'clientY'>;
 @Component({
   selector: 'app-images',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule],
   templateUrl: './images.component.html',
   styleUrl: './images.component.scss'
 })
@@ -21,19 +20,12 @@ export class ImagesComponent implements OnInit {
   loadError = '';
   formError = '';
   successMessage = '';
+  selectedFile: File | null = null;
+  private fileInput: HTMLInputElement | null = null;
   private touchStartX = 0;
   private touchStartY = 0;
 
-  readonly imageForm: FormGroup<{ url: FormControl<string> }>;
-
-  constructor(
-    private readonly service: HttpService,
-    private readonly formBuilder: FormBuilder
-  ) {
-    this.imageForm = this.formBuilder.nonNullable.group({
-      url: ['', [Validators.required, Validators.pattern(/^https?:\/\/\S+$/i)]]
-    });
-  }
+  constructor(private readonly service: HttpService) { }
 
   ngOnInit(): void {
     this.loadImages();
@@ -101,27 +93,46 @@ export class ImagesComponent implements OnInit {
     this.moveSlide(horizontalDistance > 0 ? -1 : 1);
   }
 
-  addImage(): void {
-    if (this.imageForm.invalid) {
-      this.imageForm.markAllAsTouched();
+  onFileSelected(event: Event): void {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement)) {
       return;
     }
 
-    const url = this.imageForm.controls.url.value.trim();
-    if (!url) {
-      this.imageForm.markAllAsTouched();
+    this.fileInput = input;
+    this.selectedFile = input.files?.item(0) ?? null;
+    this.formError = '';
+    this.successMessage = '';
+  }
+
+  addImage(): void {
+    if (!this.selectedFile) {
+      this.formError = 'Izaberi sliku pre slanja.';
+      return;
+    }
+
+    if (this.selectedFile.size > 10 * 1024 * 1024) {
+      this.formError = 'Slika mora biti manja od 10 MB.';
+      return;
+    }
+
+    if (!['image/jpeg', 'image/png', 'image/gif'].includes(this.selectedFile.type)) {
+      this.formError = 'Podržani formati su JPEG, PNG i GIF.';
       return;
     }
 
     this.saving = true;
     this.formError = '';
     this.successMessage = '';
-    this.service.addImage({ url }).subscribe({
+    this.service.addImage(this.selectedFile).subscribe({
       next: (image) => {
         this.images = [...this.images, image];
         this.currentIndex = this.images.length - 1;
         this.imageLoadError = false;
-        this.imageForm.reset();
+        this.selectedFile = null;
+        if (this.fileInput) {
+          this.fileInput.value = '';
+        }
         this.successMessage = 'Slika je uspešno dodata.';
         this.saving = false;
       },

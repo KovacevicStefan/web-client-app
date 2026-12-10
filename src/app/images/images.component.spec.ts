@@ -13,8 +13,8 @@ describe('ImagesComponent', () => {
   ];
   const imageService = {
     getImages: jasmine.createSpy().and.returnValue(of(images)),
-    addImage: jasmine.createSpy().and.callFake(({ url }: { url: string }) =>
-      of({ id: 3, url }))
+    addImage: jasmine.createSpy().and.callFake((file: File) =>
+      of({ id: 3, url: `/images/${file.name}` }))
   };
 
   beforeEach(async () => {
@@ -44,14 +44,14 @@ describe('ImagesComponent', () => {
     expect(component.currentIndex).toBe(0);
   });
 
-  it('adds an image through the backend service and selects it', () => {
-    component.imageForm.controls.url.setValue('https://example.com/three.jpg');
+  it('uploads a selected image through the backend service and selects it', () => {
+    const file = new File(['image'], 'three.jpg', { type: 'image/jpeg' });
+    component.selectedFile = file;
     component.addImage();
 
-    expect(imageService.addImage).toHaveBeenCalledWith({
-      url: 'https://example.com/three.jpg'
-    });
+    expect(imageService.addImage).toHaveBeenCalledWith(file);
     expect(component.images.length).toBe(3);
     expect(component.currentIndex).toBe(2);
+    expect(component.selectedFile).toBeNull();
   });
 });
